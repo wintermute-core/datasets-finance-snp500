@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Every member of the S&P 500 since 1996-01-02, with dates",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "last_update",
+    "last_change",
+    "count",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of this schema. It changes when a field is removed, renamed or gets a different meaning."
+    },
+    "last_update": {
+      "type": "string",
+      "description": "UTC time of the collection that last changed the data, ISO 8601.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "last_change": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date of the newest change of the index."
+    },
+    "count": {
+      "type": "integer",
+      "description": "Number of records.",
+      "minimum": 1
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1400,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticker",
+          "company",
+          "from",
+          "to",
+          "membership_id"
+        ],
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]+(\\.[A-Z]+)?$",
+            "description": "Ticker in this period."
+          },
+          "company": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Company name in this period."
+          },
+          "from": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "First day with this ticker in the index. 1996-01-02: a member when the data starts."
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "First day without this ticker in the index. null: still a member."
+          },
+          "membership_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Identifier of one continuous stay in the index: first ticker and entry date. A ticker change keeps it."
+          }
+        }
+      }
+    }
+  }
+}

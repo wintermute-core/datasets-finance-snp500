@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Changes of the S&P 500 since 1996-01-02",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "last_update",
+    "last_change",
+    "count",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of this schema. It changes when a field is removed, renamed or gets a different meaning."
+    },
+    "last_update": {
+      "type": "string",
+      "description": "UTC time of the collection that last changed the data, ISO 8601.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "last_change": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date of the newest change of the index."
+    },
+    "count": {
+      "type": "integer",
+      "description": "Number of records.",
+      "minimum": 1
+    },
+    "records": {
+      "type": "array",
+      "minItems": 2191,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "date",
+          "action",
+          "ticker",
+          "new_ticker",
+          "company",
+          "reason",
+          "related_ticker",
+          "note",
+          "source_url",
+          "origin",
+          "membership_id"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Position in the log. Apply the changes in this order."
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Effective date: the first trading day on which the change applies."
+          },
+          "action": {
+            "enum": [
+              "add",
+              "remove",
+              "rename"
+            ],
+            "description": "add: joins the index. remove: leaves it. rename: gets a new ticker and stays."
+          },
+          "ticker": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]+(\\.[A-Z]+)?$",
+            "description": "Ticker on that day. For a rename, the old ticker."
+          },
+          "new_ticker": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Z0-9]+(\\.[A-Z]+)?$",
+            "description": "New ticker of a rename, otherwise null."
+          },
+          "company": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Company name at that time."
+          },
+          "reason": {
+            "enum": [
+              "initial",
+              "replacement",
+              "spin-off",
+              "rename",
+              "acquired",
+              "market cap",
+              "bankruptcy",
+              "domicile",
+              "share class merged"
+            ],
+            "description": "Why the change occurred."
+          },
+          "related_ticker": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "The other ticker of the change: replaced or replacing company, parent of a spin-off, or other side of a rename."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Details, also about uncertain dates."
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^https?://",
+            "description": "Page that confirms the change."
+          },
+          "origin": {
+            "enum": [
+              "change_log",
+              "wikipedia"
+            ],
+            "description": "change_log: checked source log. wikipedia: newer change, found by this dataset."
+          },
+          "membership_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Identifier of one continuous stay in the index: first ticker and entry date. A ticker change keeps it."
+          }
+        }
+      }
+    }
+  }
+}

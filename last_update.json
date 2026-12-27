@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "last_update": "2026-12-27T02:22:59Z",
+  "first_day": "1996-01-02",
+  "last_change": "2026-12-21",
+  "files": {
+    "data/current.json": {
+      "records": 503,
+      "bytes": 166058,
+      "sha256": "e690e6ed8378668c068ac2792a07bea8b7cb93922bb1d34150165d68e9809696"
+    },
+    "data/changes.json": {
+      "records": 2191,
+      "bytes": 1072316,
+      "sha256": "6b21f57c604f2a5a12bfe7b5ed558fb3904d533c201b11380627302b6f3ebdfd"
+    },
+    "data/members.json": {
+      "records": 1438,
+      "bytes": 234474,
+      "sha256": "0672e0a65b774415d85b5a914ef62108ee9af9019f54bc7b07e8fa83456f5d56"
+    }
+  }
+}

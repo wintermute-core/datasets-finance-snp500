@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Last update of the S&P 500 dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "last_update",
+    "first_day",
+    "last_change",
+    "files"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of this schema. It changes when a field is removed, renamed or gets a different meaning."
+    },
+    "last_update": {
+      "type": "string",
+      "description": "UTC time of the collection that last changed the data, ISO 8601.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "first_day": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "First day of the data."
+    },
+    "last_change": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date of the newest change of the index."
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data/current.json",
+        "data/changes.json",
+        "data/members.json"
+      ],
+      "properties": {
+        "data/current.json": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "records",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "records": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of records."
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "File size."
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "SHA-256 of the file."
+            }
+          }
+        },
+        "data/changes.json": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "records",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "records": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of records."
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "File size."
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "SHA-256 of the file."
+            }
+          }
+        },
+        "data/members.json": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "records",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "records": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of records."
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "File size."
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "SHA-256 of the file."
+            }
+          }
+        }
+      }
+    }
+  }
+}

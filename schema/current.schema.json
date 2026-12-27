@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Current members of the S&P 500",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "last_update",
+    "last_change",
+    "count",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of this schema. It changes when a field is removed, renamed or gets a different meaning."
+    },
+    "last_update": {
+      "type": "string",
+      "description": "UTC time of the collection that last changed the data, ISO 8601.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "last_change": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date of the newest change of the index."
+    },
+    "count": {
+      "type": "integer",
+      "description": "Number of records.",
+      "minimum": 1
+    },
+    "records": {
+      "type": "array",
+      "minItems": 490,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticker",
+          "company",
+          "member_since",
+          "sector",
+          "sub_industry",
+          "headquarters",
+          "founded",
+          "cik",
+          "membership_id"
+        ],
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]+(\\.[A-Z]+)?$",
+            "description": "Ticker. Share classes use a dot, for example BRK.B."
+          },
+          "company": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Company name."
+          },
+          "member_since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "First day of the current stay in the index. null: a member on 1996-01-02, earlier date not known."
+          },
+          "sector": {
+            "type": "string",
+            "minLength": 1,
+            "description": "GICS sector."
+          },
+          "sub_industry": {
+            "type": "string",
+            "minLength": 1,
+            "description": "GICS sub-industry."
+          },
+          "headquarters": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Headquarters location."
+          },
+          "founded": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Year of foundation, as text. It can contain a remark."
+          },
+          "cik": {
+            "type": "string",
+            "pattern": "^\\d{10}$",
+            "description": "SEC company number (CIK), 10 digits."
+          },
+          "membership_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Identifier of one continuous stay in the index: first ticker and entry date. A ticker change keeps it."
+          }
+        }
+      }
+    }
+  }
+}
