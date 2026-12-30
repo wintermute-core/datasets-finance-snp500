@@ -129,8 +129,14 @@ All dates have the format `YYYY-MM-DD`. Each data file has these fields:
 
 ## Sources and license
 
-See [NOTICE.md](NOTICE.md). The sources are the [fja05680/sp500](https://github.com/fja05680/sp500) change log (MIT) and
-Wikipedia (CC BY-SA 4.0).
+The company details and the newest changes come from Wikipedia (CC BY-SA 4.0). See [NOTICE.md](NOTICE.md).
 
 This dataset is not a product of S&P Dow Jones Indices, and they did not approve it. "S&P 500" is a trademark of its
 owner. The data can have errors. It is not investment advice.
+
+This dataset is for information only. We do not guarantee anything: the data can be wrong, incomplete or out of date.
+You use it at your own risk.
+
+## Contact
+
+Wintermute Core: [datasets@wintermutecore.com](mailto:datasets@wintermutecore.com)
