@@ -127,9 +127,12 @@ All dates have the format `YYYY-MM-DD`. Each data file has these fields:
 - **New changes:** records with the origin `wikipedia` can have an announcement date instead of the effective date.
 - **Before 1996:** there is no complete log, so the data does not go further back.
 
-## Sources and license
+## Sources
 
-The company details and the newest changes come from Wikipedia (CC BY-SA 4.0). See [NOTICE.md](NOTICE.md).
+The company details and the newest changes come from Wikipedia:
+[List of S&P 500 companies](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies) and
+[Historical components of the S&P 500](https://en.wikipedia.org/wiki/Historical_components_of_the_S%26P_500).
+We changed the format.
 
 This dataset is not a product of S&P Dow Jones Indices, and they did not approve it. "S&P 500" is a trademark of its
 owner. The data can have errors. It is not investment advice.
@@ -139,4 +142,4 @@ You use it at your own risk.
 
 ## Contact
 
-Wintermute Core: [datasets@wintermutecore.com](mailto:datasets@wintermutecore.com)
+For questions, write to [datasets@wintermutecore.com](mailto:datasets@wintermutecore.com).
